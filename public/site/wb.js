@@ -26,7 +26,7 @@
     n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;
     t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
     document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    window.fbq("init", "1423373965929476");
+    window.fbq("init", window.WB_PIXEL || "1423373965929476");
     window.fbq("track", "PageView");
   }
   $$('a[data-track^="apply_"]').forEach((a) => a.addEventListener("click", () => track("ApplyClick", { where: a.dataset.track.slice(6), page: location.pathname })));

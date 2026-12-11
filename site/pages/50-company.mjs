@@ -3,6 +3,7 @@ import { I } from '../parts/icons.mjs';
 import { PRODUCTS, apply, close, esc } from '../parts/layout.mjs';
 import { ctaPair } from '../parts/sections.mjs';
 import { TOTALS } from '../data/proof.mjs';
+import { CLOSER } from './51-closer.mjs';
 import { readFileSync } from 'node:fs';
 
 const LOGO = readFileSync(new URL('../parts/logo.svg', import.meta.url), 'utf8');
@@ -62,6 +63,9 @@ const ROLE = {
   need: ['2+ years as a customer success or account manager', 'Hands-on local SEO for small businesses: Google Business Profiles, websites, reviews', 'Clear spoken English that US business owners understand easily on the phone', 'A laptop, a smartphone and solid internet', 'Full-time availability during US business hours, Monday to Saturday'],
 };
 
+// Every open role, in the order the careers page lists them.
+const OPEN = [CLOSER, ROLE];
+
 const careers = (() => {
   const M = 'careers';
   const body = `<section class="ph sec--paper center"><div class="wrap"><div class="head">
@@ -79,11 +83,11 @@ const careers = (() => {
     </div>
   </div></section>
   <section class="sec sec--paper" id="open-roles"><div class="wrap">
-    <div class="feat-head"><div><span class="eyebrow" data-r>We’re hiring</span><h2 class="d2" data-r style="margin-top:14px">Open roles.</h2></div><p data-r>1 open position · Remote</p></div>
-    <ul class="roles" style="margin-top:36px"><li><a href="/careers/${ROLE.slug}" data-r><h3>${ROLE.title}</h3><span>${I.brief}${ROLE.team}</span><span>${I.pin}Remote</span>${I.arrow}</a></li></ul>
+    <div class="feat-head"><div><span class="eyebrow" data-r>We’re hiring</span><h2 class="d2" data-r style="margin-top:14px">Open roles.</h2></div><p data-r>${OPEN.length} open position${OPEN.length === 1 ? '' : 's'} · Remote</p></div>
+    <ul class="roles" style="margin-top:36px">${OPEN.map((r) => `<li><a href="/careers/${r.slug}" data-r><h3>${r.title}</h3><span>${I.brief}${r.team}</span><span>${I.pin}Remote</span>${I.arrow}</a></li>`).join('')}</ul>
   </div></section>
   ${close(M)}`;
-  return { path: '/careers', kind: 'careers', medium: M, title: 'Careers at WorkBuddy', desc: 'Join WorkBuddy and help local businesses get found on Google and AI search. Open role: Client Success Manager, remote, full-time.', body };
+  return { path: '/careers', kind: 'careers', medium: M, title: 'Careers at WorkBuddy', desc: `Join WorkBuddy and help local businesses get found on Google and AI search. Open roles: ${OPEN.map((r) => r.title).join(' and ')}, remote, full-time.`, body };
 })();
 
 const job = (() => {
