@@ -5,7 +5,7 @@
 import { I } from '../parts/icons.mjs';
 const TYPEFORM_ID = 'CwzcVVPh';
 // The recruiting video, as an embed URL (Wistia, YouTube or Loom). Empty hides the video and its button.
-const VSL = '';
+const VSL = 'https://fast.wistia.net/embed/iframe/6i6kcm801u?seo=false&videoFoam=false';
 const BASE = 3000;
 // Commission per client closed in a month, paid on each new client's first payment (Caleb, Dec 11).
 const TIERS = [{ from: 1, to: 85, pay: 50 }, { from: 86, to: 100, pay: 65 }, { from: 101, to: 120, pay: 80 }, { from: 121, to: Infinity, pay: 100 }];
