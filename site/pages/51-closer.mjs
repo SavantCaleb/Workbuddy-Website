@@ -6,6 +6,8 @@ import { I } from '../parts/icons.mjs';
 const TYPEFORM_ID = 'CwzcVVPh';
 // The recruiting video, as an embed URL (Wistia, YouTube or Loom). Empty hides the video and its button.
 const VSL = 'https://fast.wistia.net/embed/iframe/6i6kcm801u?seo=false&videoFoam=false';
+// The "WorkBuddy Closer Hiring" Meta pixel: both closer pages load it, and the closer ads optimize on its SubmitApplication.
+const PIXEL = '1709881870921230';
 const BASE = 3000;
 // Commission per client closed in a month, paid on each new client's first payment (Caleb, Dec 11).
 const TIERS = [{ from: 1, to: 85, pay: 50 }, { from: 86, to: 100, pay: 65 }, { from: 101, to: 120, pay: 80 }, { from: 121, to: Infinity, pay: 100 }];
@@ -202,7 +204,7 @@ const closer = (() => {
   document.head.appendChild(s);
 })();
 </script>`;
-  return { path: PATH, kind: 'job', medium: M, funnel: 'hiring_closer', hiring: true, cta: { href: '#apply', label: 'Apply now' },
+  return { path: PATH, kind: 'job', medium: M, funnel: 'hiring_closer', hiring: true, pixel: PIXEL, cta: { href: '#apply', label: 'Apply now' },
     title: `${CLOSER.title} (remote, $3,000 base + commission) | WorkBuddy careers`, ogTitle: 'We’re hiring a closer: remote, $3,000 a month base + commission',
     desc: `Close local business owners who booked a call from our ads. Fully remote on US Eastern hours, ${usd(BASE)} a month base plus $50 to $100 for every client you close.`, body,
     schema: { '@context': 'https://schema.org', '@type': 'JobPosting', title: CLOSER.title, description: 'Close local business owners who booked a call from our ads. Fully remote on US Eastern hours. $3,000 a month base plus $50 to $100 for every client you close, paid on each new client’s first payment.', employmentType: 'FULL_TIME', jobLocationType: 'TELECOMMUTE', hiringOrganization: { '@type': 'Organization', name: 'WorkBuddy', sameAs: 'https://getworkbuddy.com/' }, datePosted: '2026-12-11', baseSalary: { '@type': 'MonetaryAmount', currency: 'USD', value: { '@type': 'QuantitativeValue', value: BASE, unitText: 'MONTH' } } } };
@@ -232,7 +234,7 @@ const thanks = (() => {
     </div>
   </div></section>
 <script>
-// Counts the application once on the hiring pixel: only when the form sent them here (its "applied" ending), never on a
+// Counts the application once on the closer pixel: only when the form sent them here (its "applied" ending), never on a
 // reload or a direct visit. The event id matches the Typeform response, so a server copy would be counted once too.
 document.addEventListener("DOMContentLoaded", function () {
   var ok = false, rid = "";
@@ -248,7 +250,7 @@ document.addEventListener("DOMContentLoaded", function () {
   try { window.fbq && window.fbq("track", "SubmitApplication", { content_name: "Closer" }, rid ? { eventID: "closer-" + rid } : {}); } catch (e) { /* ignore */ }
 });
 </script>`;
-  return { path: PATH + '/thanks', kind: 'job_thanks', medium: M, funnel: 'hiring_closer', hiring: true, noindex: true, cta: { href: '/careers', label: 'Open roles' },
+  return { path: PATH + '/thanks', kind: 'job_thanks', medium: M, funnel: 'hiring_closer', hiring: true, pixel: PIXEL, noindex: true, cta: { href: '/careers', label: 'Open roles' },
     title: 'Application received | WorkBuddy careers', desc: 'Thanks for applying to be a closer at WorkBuddy. Here’s what happens next.', body };
 })();
 

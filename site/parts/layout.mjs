@@ -8,7 +8,8 @@ const POSTHOG = readFileSync(new URL('posthog-loader.js', here), 'utf8').trim();
 const LOGO_NIGHT = LOGO.replace(/fill:#2f3e46/gi, 'fill:#F1F5F7');
 export const ORIGIN = 'https://getworkbuddy.com';
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// Meta pixels: customers, and the "WorkBuddy Hiring" one the hiring ads optimize on.
+// Meta pixels: customers, and the "WorkBuddy Hiring" one the hiring ads optimize on. A page can name its own (`pixel`),
+// like the closer pages, which use "WorkBuddy Closer Hiring" so closer applications stay apart from other roles.
 const SITE_PIXEL = '1423373965929476';
 const HIRING_PIXEL = '1598982352272381';
 export const apply = (medium) => `/apply?utm_source=website&amp;utm_medium=${medium}`;
@@ -54,7 +55,7 @@ if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)
 // Tracking runs only on the real site: local copies, Vercel previews and ?wb_test=1 visits stay out of PostHog, Google Ads, RB2B and the Meta pixel.
 window.WB_LIVE = /^(www\\.)?getworkbuddy\\.com$/.test(location.hostname) && !/[?&]wb_test=1(&|$)/.test(location.search);
 // Job seekers go to the hiring pixel, never the customer one, so they stay out of the customer ad audiences.
-window.WB_PIXEL = '${p.hiring ? HIRING_PIXEL : SITE_PIXEL}';
+window.WB_PIXEL = '${p.pixel || (p.hiring ? HIRING_PIXEL : SITE_PIXEL)}';
 if (window.WB_LIVE) {
 ${POSTHOG}
 posthog.init('phc_e0A64xYOCQZAQdGXQ1aBnFMopZDvUHVtsciGPFjgr2U',{api_host:'https://us.i.posthog.com',capture_pageview:true,capture_pageleave:true,persistence:'localStorage+cookie'});
