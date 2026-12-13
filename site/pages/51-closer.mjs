@@ -8,7 +8,7 @@ const TYPEFORM_ID = 'CwzcVVPh';
 const VSL = 'https://fast.wistia.net/embed/iframe/6i6kcm801u?seo=false&videoFoam=false';
 // The "WorkBuddy Closer Hiring" Meta pixel: both closer pages load it, and the closer ads optimize on its SubmitApplication.
 const PIXEL = '1709881870921230';
-const BASE = 3000;
+const BASE = 2000;   // $3,000 until Dec 13 2026, when Caleb cut it to $2,000
 // Commission per client closed in a month, paid on each new client's first payment (Caleb, Dec 11).
 const TIERS = [{ from: 1, to: 85, pay: 50 }, { from: 86, to: 100, pay: 65 }, { from: 101, to: 120, pay: 80 }, { from: 121, to: Infinity, pay: 100 }];
 const commission = (n) => TIERS.reduce((sum, t) => sum + Math.max(0, Math.min(n, t.to) - t.from + 1) * t.pay, 0);
@@ -205,9 +205,9 @@ const closer = (() => {
 })();
 </script>`;
   return { path: PATH, kind: 'job', medium: M, funnel: 'hiring_closer', hiring: true, pixel: PIXEL, cta: { href: '#apply', label: 'Apply now' },
-    title: `${CLOSER.title} (remote, $3,000 base + commission) | WorkBuddy careers`, ogTitle: 'We’re hiring a closer: remote, $3,000 a month base + commission',
+    title: `${CLOSER.title} (remote, ${usd(BASE)} base + commission) | WorkBuddy careers`, ogTitle: `We’re hiring a closer: remote, ${usd(BASE)} a month base + commission`,
     desc: `Close local business owners who booked a call from our ads. Fully remote on US Eastern hours, ${usd(BASE)} a month base plus $50 to $100 for every client you close.`, body,
-    schema: { '@context': 'https://schema.org', '@type': 'JobPosting', title: CLOSER.title, description: 'Close local business owners who booked a call from our ads. Fully remote on US Eastern hours. $3,000 a month base plus $50 to $100 for every client you close, paid on each new client’s first payment.', employmentType: 'FULL_TIME', jobLocationType: 'TELECOMMUTE', hiringOrganization: { '@type': 'Organization', name: 'WorkBuddy', sameAs: 'https://getworkbuddy.com/' }, datePosted: '2026-12-11', baseSalary: { '@type': 'MonetaryAmount', currency: 'USD', value: { '@type': 'QuantitativeValue', value: BASE, unitText: 'MONTH' } } } };
+    schema: { '@context': 'https://schema.org', '@type': 'JobPosting', title: CLOSER.title, description: `Close local business owners who booked a call from our ads. Fully remote on US Eastern hours. ${usd(BASE)} a month base plus $50 to $100 for every client you close, paid on each new client’s first payment.`, employmentType: 'FULL_TIME', jobLocationType: 'TELECOMMUTE', hiringOrganization: { '@type': 'Organization', name: 'WorkBuddy', sameAs: 'https://getworkbuddy.com/' }, datePosted: '2026-12-11', baseSalary: { '@type': 'MonetaryAmount', currency: 'USD', value: { '@type': 'QuantitativeValue', value: BASE, unitText: 'MONTH' } } } };
 })();
 
 const thanks = (() => {
