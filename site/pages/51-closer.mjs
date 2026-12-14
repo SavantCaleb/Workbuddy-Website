@@ -8,7 +8,7 @@ const TYPEFORM_ID = 'CwzcVVPh';
 const VSL = 'https://fast.wistia.net/embed/iframe/6i6kcm801u?seo=false&videoFoam=false';
 // The "WorkBuddy Closer Hiring" Meta pixel: both closer pages load it, and the closer ads optimize on its SubmitApplication.
 const PIXEL = '1709881870921230';
-const BASE = 2000;   // $3,000 until Dec 13 2026, when Caleb cut it to $2,000
+const BASE = 3000;   // $3,000; cut to $2,000 on Dec 13 2026 and back to $3,000 on Dec 14 (fewer strong applicants at $2,000)
 // Commission per client closed in a month, paid on each new client's first payment (Caleb, Dec 11).
 const TIERS = [{ from: 1, to: 85, pay: 50 }, { from: 86, to: 100, pay: 65 }, { from: 101, to: 120, pay: 80 }, { from: 121, to: Infinity, pay: 100 }];
 const commission = (n) => TIERS.reduce((sum, t) => sum + Math.max(0, Math.min(n, t.to) - t.from + 1) * t.pay, 0);
